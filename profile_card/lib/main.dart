@@ -11,18 +11,32 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
-        backgroundColor: Colors.blueGrey[50],
-        appBar: AppBar(
-          title: const Text('My Profile'),
-          backgroundColor: Colors.teal,
-          foregroundColor: Colors.white,
-          centerTitle: true,
-        ),
-        body: Center(
+      title: 'Profile Card App',
+      theme: ThemeData(primarySwatch: Colors.indigo),
+      home: const ProfilePage(),
+    );
+  }
+}
+
+class ProfilePage extends StatelessWidget {
+  const ProfilePage({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: Colors.blueGrey.shade50,
+      appBar: AppBar(
+        title: const Text('My Profile'),
+        centerTitle: true,
+        backgroundColor: Colors.indigo,
+        foregroundColor: Colors.white,
+      ),
+      body: Center(
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.all(20),
           child: Container(
-            margin: const EdgeInsets.all(20),
-            padding: const EdgeInsets.all(25),
+            width: double.infinity,
+            padding: const EdgeInsets.all(24),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(20),
@@ -37,53 +51,133 @@ class MyApp extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const CircleAvatar(
-                  radius: 55,
-                  backgroundColor: Colors.teal,
-                  child: Icon(
-                    Icons.person,
-                    size: 65,
-                    color: Colors.white,
+                // Profile Image
+                ClipOval(
+                  child: Image.network(
+                    'https://i.pravatar.cc/300',
+                    width: 110,
+                    height: 110,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Container(
+                        width: 110,
+                        height: 110,
+                        color: Colors.indigo.shade100,
+                        child: const Icon(
+                          Icons.person,
+                          size: 65,
+                          color: Colors.indigo,
+                        ),
+                      );
+                    },
                   ),
                 ),
-                const SizedBox(height: 20),
+
+                const SizedBox(height: 18),
+
+                // Name
                 const Text(
-                  'A Ramprasannakumar',
+                  'Amareswarapu RamPrasannaKumar',
+                  textAlign: TextAlign.center,
                   style: TextStyle(
-                    fontSize: 22,
+                    fontSize: 21,
                     fontWeight: FontWeight.bold,
+                    color: Colors.indigo,
                   ),
                 ),
-                const SizedBox(height: 10),
+
+                const SizedBox(height: 8),
+
+                // Course
                 const Text(
                   'B.Tech CSE (AI & ML)',
-                  style: TextStyle(fontSize: 16),
+                  style: TextStyle(fontSize: 16, color: Colors.grey),
                 ),
-                const SizedBox(height: 8),
+
+                const SizedBox(height: 20),
+
+                const Divider(),
+
+                // Skills Heading
                 const Text(
-                  'Mahendra Institute of Technology',
-                  textAlign: TextAlign.center,
+                  'My Skills',
+                  style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
                 ),
-                const Divider(height: 30),
-                const Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
+
+                const SizedBox(height: 12),
+
+                // Skills using Row
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                   children: [
-                    Icon(Icons.code, color: Colors.teal),
-                    SizedBox(width: 8),
-                    Text('Python | Flutter | AI & ML'),
+                    skillBox('Python'),
+                    skillBox('Flutter'),
+                    skillBox('Dart'),
                   ],
                 ),
-                const SizedBox(height: 15),
+
+                const SizedBox(height: 25),
+
+                // Contact Information
+                const Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    'Contact Information',
+                    style: TextStyle(fontSize: 19, fontWeight: FontWeight.bold),
+                  ),
+                ),
+
+                const SizedBox(height: 12),
+
+                const Row(
+                  children: [
+                    Icon(Icons.email, color: Colors.indigo),
+                    SizedBox(width: 10),
+                    Expanded(child: Text('aramprasannakumar@gmail.com')),
+                  ],
+                ),
+
+                const SizedBox(height: 12),
+
+                const Row(
+                  children: [
+                    Icon(Icons.school, color: Colors.indigo),
+                    SizedBox(width: 10),
+                    Expanded(child: Text('Mahendra Institute of Technology')),
+                  ],
+                ),
+
+                const SizedBox(height: 20),
+
+                // Footer
                 const Text(
-                  'Aspiring Software Developer',
+                  'Thank you for visiting my profile!',
+                  textAlign: TextAlign.center,
                   style: TextStyle(
-                    color: Colors.teal,
-                    fontWeight: FontWeight.bold,
+                    color: Colors.indigo,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget skillBox(String skill) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+      decoration: BoxDecoration(
+        color: Colors.indigo.shade50,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Text(
+        skill,
+        style: const TextStyle(
+          color: Colors.indigo,
+          fontWeight: FontWeight.bold,
         ),
       ),
     );
